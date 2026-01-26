@@ -204,13 +204,18 @@ export default function Lab1() {
           <label>Biography:</label>
           <br />
           <textarea id="wd-textarea" cols={30} rows={10}>
-            liquam molestie eleifend rutrum. Etiam vel tortor a neque euismod
-            sagittis et nec urna. Ut aliquet lobortis ligula a blandit. Vivamus
-            vulputate ornare ante, a semper leo fermentum a. Nam congue
-            scelerisque orci eget lobortis. In bibendum magna sit amet leo
-            dictum porttitor. In tristique nulla at placerat tincidunt. Etiam
-            laoreet orci id velit volutpat, eu tristique erat varius. Morbi a
-            facilisis odio.
+            Curabitur consectetur eu tellus id commodo. Ut convallis felis vel
+            sem semper, eget accumsan magna fringilla. Curabitur ullamcorper
+            justo eget faucibus lacinia. Fusce sit amet rutrum turpis. Cras
+            malesuada turpis erat, id mattis eros tempor porta. Nulla mi odio,
+            vehicula sed vehicula in, tristique at lacus. Curabitur faucibus
+            turpis vel nisl dignissim, vulputate pellentesque neque mattis. Sed
+            et bibendum ipsum. Sed fringilla orci et molestie rutrum. Curabitur
+            laoreet lectus in turpis viverra imperdiet. In orci massa, efficitur
+            at ornare quis, ornare quis sapien. Vestibulum ante ipsum primis in
+            faucibus orci luctus et ultrices posuere cubilia curae; Donec
+            lobortis dignissim volutpat. Sed erat metus, pellentesque lobortis
+            urna at, venenatis luctus lectus.
           </textarea>
           <h5 id="wd-radio-buttons">Radio buttons</h5>
           <label>Favorite movie genre:</label>
@@ -302,9 +307,18 @@ export default function Lab1() {
         </form>
       </div>
       <h4>Anchor tag</h4>
-      Please <a href="https://www.lipsum.com" id="wd-lipsum">click here</a> to get dummy text<br/>
-      <h4>GitHub Repo</h4> 
-      Can be found <a href="https://github.com/benjaspet/cs4550" id="wd-github">here</a>.<br/>
+      Please{" "}
+      <a href="https://www.lipsum.com" id="wd-lipsum">
+        click here
+      </a>{" "}
+      to get dummy text
+      <br />
+      <h4>GitHub Repo</h4>
+      Can be found{" "}
+      <a href="https://github.com/benjaspet/cs4550" id="wd-github">
+        here
+      </a>
+      .<br />
     </div>
   );
 }
