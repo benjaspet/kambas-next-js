@@ -27,6 +27,11 @@ export default function TOC() {
           Kambaz{" "}
         </Link>{" "}
       </li>
+      <li>
+        <Link href="https://github.com/benjaspet/kambas-next-js" id="wd-github">
+          GitHub Repository{" "}
+        </Link>{" "}
+      </li>
     </ul>
   );
 }
