@@ -315,7 +315,7 @@ export default function Lab1() {
       <br />
       <h4>GitHub Repo</h4>
       Can be found{" "}
-      <a href="https://github.com/benjaspet/cs4550" id="wd-github">
+      <a href="https://github.com/benjaspet/kambas-next-js" id="wd-github">
         here
       </a>
       .<br />
