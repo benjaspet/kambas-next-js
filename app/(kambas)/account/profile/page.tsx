@@ -8,6 +8,7 @@ export default function Profile() {
         defaultValue="alice"
         placeholder="username"
         className="wd-username"
+        type="text"
       />
       <br />
       <input
@@ -17,12 +18,13 @@ export default function Profile() {
         className="wd-password"
       />
       <br />
-      <input defaultValue="Alice" placeholder="First Name" id="wd-firstname" />
+      <input defaultValue="Alice" placeholder="First Name" type="text" id="wd-firstname" />
       <br />
       <input
         defaultValue="Wonderland"
         placeholder="Last Name"
         id="wd-lastname"
+        type="text"
       />
       <br />
       <input defaultValue="2000-01-01" type="date" id="wd-dob" />

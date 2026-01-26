@@ -1,5 +1,7 @@
 export default function PiazzaPage() {
   return (
-    <div/>
+    <div id="wd-piazza-page">
+      <h2>Piazza</h2>
+    </div>
   );
 }
