@@ -2,21 +2,29 @@ import Link from "next/link";
 
 export default function Signup() {
   return (
-    <div id="wd-signup-screen">
-      <h3>Sign up</h3>
-      <input placeholder="username" className="wd-username" type="text" />
-      <br />
-      <input placeholder="password" type="password" className="wd-password" />
-      <br />
+    <div id="wd-signup-screen" className="container-fluid" style={{ maxWidth: "500px" }}>
+      <h3 className="mb-4">Signup</h3>
+      <input 
+        placeholder="username" 
+        className="form-control form-control-lg mb-3 wd-username" 
+        type="text" 
+      />
+      <input 
+        placeholder="password" 
+        type="password" 
+        className="form-control form-control-lg mb-3 wd-password" 
+      />
       <input
         placeholder="verify password"
         type="password"
-        className="wd-password-verify"
+        className="form-control form-control-lg mb-3 wd-password-verify"
       />
-      <br />
-      <Link href="profile"> Sign up </Link>
-      <br />
-      <Link href="signin"> Sign in </Link>
+      <Link href="/account/profile" className="btn btn-primary w-100 mb-2">
+        Signup
+      </Link>
+      <Link href="/account/signin" className="d-block text-center">
+        Signin
+      </Link>
     </div>
   );
 }

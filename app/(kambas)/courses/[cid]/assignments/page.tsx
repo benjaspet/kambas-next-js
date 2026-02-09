@@ -1,52 +1,92 @@
 import Link from "next/link";
+import AssignmentControls from "./AssignmentControls";
+import { BsGripVertical } from "react-icons/bs";
+import ModuleControlButtons from "../modules/ModuleControlButtons";
+import LessonControlButtons from "../modules/LessonControlButtons";
+import { IoNewspaperOutline } from "react-icons/io5";
+import { ListGroup, ListGroupItem } from "react-bootstrap";
 
 export default function Assignments() {
   return (
     <div id="wd-assignments">
-      <input placeholder="Search for Assignments" id="wd-search-assignment" />
-      <button id="wd-add-assignment-group">+ Group</button>
-      <button id="wd-add-assignment">+ Assignment</button>
-      <h3 id="wd-assignments-title">
-        ASSIGNMENTS 40% of Total <button>+</button>{" "}
-      </h3>
-      <ul id="wd-assignment-list">
-        <li className="wd-assignment-list-item">
-          <Link
-            href="/courses/1234/assignments/123"
-            className="wd-assignment-link"
-          >
-            A1 - ENV + HTML
-          </Link>
-          <br />
-          Multiple Modules | <strong>Not available until</strong>{" "}
-          <span>May 6 at 12:00am</span> |<br />
-          Due <span>May 13 at 11:59pm</span> | 100 pts
-        </li>
-        <li className="wd-assignment-list-item">
-          <Link
-            href="/courses/1234/assignments/456"
-            className="wd-assignment-link"
-          >
-            A2 - CSS + BOOTSTRAP
-          </Link>
-          <br />
-          Multiple Modules | <strong>Not available until</strong>{" "}
-          <span>May 13 at 12:00am</span> |<br />
-          Due <span>May 20 at 11:59pm</span> | 100 pts
-        </li>
-        <li className="wd-assignment-list-item">
-          <Link
-            href="/courses/1234/assignments/789"
-            className="wd-assignment-link"
-          >
-            A3 - JAVASCRIPT + REACT
-          </Link>
-          <br />
-          Multiple Modules | <strong>Not available until</strong>{" "}
-          <span>May 20 at 12:00am</span> |<br />
-          Due <span>May 27 at 11:59pm</span> | 100 pts
-        </li>
-      </ul>
+      <AssignmentControls />
+      <br />
+      <ListGroup id="wd-assignments" className="list-group rounded-0">
+        <ListGroupItem className="wd-module list-group-item p-0 mb-5 fs-5 border-gray">
+          <div className="wd-title p-3 ps-2 bg-secondary d-flex justify-content-between align-items-center">
+            <div>
+              <BsGripVertical className="me-2 fs-3" />
+              ASSIGNMENTS 40% of Total
+            </div>
+            <ModuleControlButtons />
+          </div>
+          <ListGroup className="wd-assignments list-group rounded-0">
+            <ListGroupItem className="wd-lesson list-group-item p-3 ps-1">
+              <div className="d-flex align-items-start">
+                <div className="me-3">
+                  <BsGripVertical className="fs-3" />
+                  <IoNewspaperOutline className="fs-3 text-success" />
+                </div>
+                <div className="flex-grow-1">
+                  <Link
+                    className="wd-assignment-link text-dark text-decoration-none fw-bold"
+                    href="/courses/1234/assignments/123"
+                  >
+                    A1
+                  </Link>
+                  <div className="text-muted small">
+                    <span className="text-danger">Multiple Modules</span> | <strong>Not available until</strong> May 6 at 12:00am<br />
+                    <strong>Due</strong> May 13 at 11:59pm | 100 pts
+                  </div>
+                </div>
+                <LessonControlButtons />
+              </div>
+            </ListGroupItem>
+            <ListGroupItem className="wd-lesson list-group-item p-3 ps-1">
+              <div className="d-flex align-items-start">
+                <div className="me-3">
+                  <BsGripVertical className="fs-3" />
+                  <IoNewspaperOutline className="fs-3 text-success" />
+                </div>
+                <div className="flex-grow-1">
+                  <Link
+                    className="wd-assignment-link text-dark text-decoration-none fw-bold"
+                    href="/courses/1234/assignments/456"
+                  >
+                    A2
+                  </Link>
+                  <div className="text-muted small">
+                    <span className="text-danger">Multiple Modules</span> | <strong>Not available until</strong> May 13 at 12:00am<br />
+                    <strong>Due</strong> May 20 at 11:59pm | 100 pts
+                  </div>
+                </div>
+                <LessonControlButtons />
+              </div>
+            </ListGroupItem>
+            <ListGroupItem className="wd-lesson list-group-item p-3 ps-1">
+              <div className="d-flex align-items-start">
+                <div className="me-3">
+                  <BsGripVertical className="fs-3" />
+                  <IoNewspaperOutline className="fs-3 text-success" />
+                </div>
+                <div className="flex-grow-1">
+                  <Link
+                    className="wd-assignment-link text-dark text-decoration-none fw-bold"
+                    href="/courses/1234/assignments/789"
+                  >
+                    A3
+                  </Link>
+                  <div className="text-muted small">
+                    <span className="text-danger">Multiple Modules</span> | <strong>Not available until</strong> May 20 at 12:00am<br />
+                    <strong>Due</strong> May 27 at 11:59pm | 100 pts
+                  </div>
+                </div>
+                <LessonControlButtons />
+              </div>
+            </ListGroupItem>
+          </ListGroup>
+        </ListGroupItem>
+      </ListGroup>
     </div>
   );
 }
