@@ -9,7 +9,7 @@ export default async function CoursesLayout({
   const { cid } = await params;
   return (
     <div id="wd-courses">
-      <h2 className="text-danger">
+      <h2>
         <FaAlignJustify className="me-4 fs-4 mb-1" />
         Course {cid}
       </h2>
