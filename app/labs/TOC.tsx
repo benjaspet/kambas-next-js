@@ -21,7 +21,7 @@ export default function TOC() {
        <Link href="/" className="nav-link">Kambaz</Link>
      </NavItem>
      <NavItem>
-       <a href="https://github.com/benjaspet" className="nav-link">My GitHub</a>
+       <a href="https://github.com/benjaspet" className="nav-link" id="wd-github">My GitHub</a>
      </NavItem>
    </Nav>
 );}
