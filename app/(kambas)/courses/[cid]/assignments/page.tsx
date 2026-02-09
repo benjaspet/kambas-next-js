@@ -6,6 +6,8 @@ import LessonControlButtons from "../modules/LessonControlButtons";
 import { IoNewspaperOutline } from "react-icons/io5";
 import { ListGroup, ListGroupItem } from "react-bootstrap";
 
+import "./styles.css";
+
 export default function Assignments() {
   return (
     <div id="wd-assignments">
