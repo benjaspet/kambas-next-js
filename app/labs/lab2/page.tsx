@@ -1,7 +1,15 @@
 import BackgroundColors from "./BackgroundColors";
 import Borders from "./Borders";
+import Corners from "./Corners";
+import Dimensions from "./Dimensions";
+import Float from "./Float";
 import ForegroundColors from "./ForegroundColors";
+import GridLayout from "./GridLayout";
 import "./index.css";
+import Margins from "./Margins";
+import Padding from "./Padding";
+import Positions from "./Positions";
+import Zindex from "./Zindex";
 
 export default function Lab2() {
   return (
@@ -55,6 +63,14 @@ export default function Lab2() {
       <ForegroundColors />
       <BackgroundColors />
       <Borders />
+      <Padding />
+      <Margins />
+      <Corners />
+      <Dimensions />
+      <Positions />
+      <Zindex />
+      <Float />
+      <GridLayout />
     </div>
   );
 }
