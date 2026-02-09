@@ -32,7 +32,7 @@ export default function Assignments() {
                     className="wd-assignment-link text-dark text-decoration-none fw-bold"
                     href="/courses/1234/assignments/123"
                   >
-                    A1
+                    Assignment 1
                   </Link>
                   <div className="text-muted small">
                     <span className="text-danger">Multiple Modules</span> | <strong>Not available until</strong> May 6 at 12:00am<br />
@@ -53,7 +53,7 @@ export default function Assignments() {
                     className="wd-assignment-link text-dark text-decoration-none fw-bold"
                     href="/courses/1234/assignments/456"
                   >
-                    A2
+                    Assignment 2
                   </Link>
                   <div className="text-muted small">
                     <span className="text-danger">Multiple Modules</span> | <strong>Not available until</strong> May 13 at 12:00am<br />
@@ -74,7 +74,7 @@ export default function Assignments() {
                     className="wd-assignment-link text-dark text-decoration-none fw-bold"
                     href="/courses/1234/assignments/789"
                   >
-                    A3
+                    Assignment 3
                   </Link>
                   <div className="text-muted small">
                     <span className="text-danger">Multiple Modules</span> | <strong>Not available until</strong> May 20 at 12:00am<br />
