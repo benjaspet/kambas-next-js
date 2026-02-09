@@ -1,37 +1,27 @@
+"use client";
+import { Nav, NavItem } from "react-bootstrap";
 import Link from "next/link";
+
 export default function TOC() {
-  return (
-    <ul>
-      <li>
-        <Link href="/labs" id="wd-home-link">
-          Home{" "}
-        </Link>
-      </li>
-      <li>
-        <Link href="/labs/lab1" id="wd-lab1-link">
-          Lab 1{" "}
-        </Link>
-      </li>
-      <li>
-        <Link href="/labs/lab2" id="wd-lab2-link">
-          Lab 2{" "}
-        </Link>
-      </li>
-      <li>
-        <Link href="/labs/lab3" id="wd-lab3-link">
-          Lab 3{" "}
-        </Link>
-      </li>
-      <li>
-        <Link href="/" id="wd-kambaz-link">
-          Kambaz{" "}
-        </Link>{" "}
-      </li>
-      <li>
-        <Link href="https://github.com/benjaspet/kambas-next-js" id="wd-github">
-          GitHub Repository{" "}
-        </Link>{" "}
-      </li>
-    </ul>
-  );
-}
+ return (
+   <Nav variant="pills">
+     <NavItem>
+       <Link href="/labs" className="nav-link">Labs</Link>
+     </NavItem>
+     <NavItem>
+       <Link href="/labs/lab1" className="nav-link">Lab 1</Link>
+     </NavItem>
+     <NavItem>
+       <Link href="/labs/lab2" className="nav-link">Lab 2</Link>
+     </NavItem>
+     <NavItem>
+       <Link href="/labs/lab3" className="nav-link">Lab 3</Link>
+     </NavItem>
+     <NavItem>
+       <Link href="/" className="nav-link">Kambaz</Link>
+     </NavItem>
+     <NavItem>
+       <a href="https://github.com/benjaspet" className="nav-link">My GitHub</a>
+     </NavItem>
+   </Nav>
+);}
