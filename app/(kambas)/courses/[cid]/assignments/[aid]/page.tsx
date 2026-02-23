@@ -1,17 +1,29 @@
+"use client";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { RxCross2 } from "react-icons/rx";
 import { BiCalendar } from "react-icons/bi";
+import * as db from "../../../../database";
 
 export default function AssignmentEditor() {
+  const { cid, aid } = useParams();
+  const assignment = db.assignments.find((a) => a._id === aid);
+
+  const fmt = (dateStr: string) =>
+    new Date(dateStr).toLocaleDateString("en-US", {
+      month: "short", day: "numeric", year: "numeric",
+    });
+
   return (
     <div id="wd-assignments-editor" className="container-fluid">
       <div className="mb-4">
         <label htmlFor="wd-name" className="form-label fs-5">
           Assignment Name
         </label>
-        <input 
-          id="wd-name" 
-          className="form-control form-control-lg" 
-          value="A1" 
+        <input
+          id="wd-name"
+          className="form-control form-control-lg"
+          defaultValue={assignment?.title ?? ""}
         />
       </div>
 
@@ -22,24 +34,7 @@ export default function AssignmentEditor() {
           contentEditable={true}
           suppressContentEditableWarning={true}
         >
-          <p>
-            The assignment is <a href="#" className="text-danger text-decoration-none">available online</a>.
-          </p>
-          <p>
-            Submit a link to the landing page of your Web application running on Netlify.
-          </p>
-          <p>
-            The landing page should include the following:
-          </p>
-          <ul>
-            <li>Your full name and section</li>
-            <li>Links to each of the lab assignments</li>
-            <li>Link to the Kanbas application</li>
-            <li>Links to all relevant source code repositories</li>
-          </ul>
-          <p>
-            The Kanbas application should include a link to navigate back to the landing page.
-          </p>
+          {assignment?.description ?? ""}
         </div>
       </div>
 
@@ -52,7 +47,7 @@ export default function AssignmentEditor() {
             id="wd-points" 
             type="number" 
             className="form-control form-control-lg" 
-            value={100} 
+            defaultValue={assignment?.points ?? 100}
           />
         </div>
       </div>
@@ -166,7 +161,7 @@ export default function AssignmentEditor() {
                 <input 
                   id="wd-assign-to" 
                   className="form-control" 
-                  value="Everyone" 
+                  defaultValue="Everyone" 
                 />
                 <span className="input-group-text bg-white">
                   <RxCross2 />
@@ -183,7 +178,7 @@ export default function AssignmentEditor() {
                   type="text"
                   id="wd-due-date"
                   className="form-control"
-                  value="May 13, 2024 11:59 PM"
+                  defaultValue={assignment ? fmt(assignment.dueDate) + " 11:59 PM" : ""}
                 />
                 <span className="input-group-text">
                   <BiCalendar />
@@ -201,7 +196,7 @@ export default function AssignmentEditor() {
                     type="text"
                     id="wd-available-from"
                     className="form-control"
-                    value="May 6, 2024 12:00 AM"
+                    defaultValue={assignment ? fmt(assignment.availableDate) + " 12:00 AM" : ""}
                   />
                   <span className="input-group-text">
                     <BiCalendar />
@@ -218,7 +213,7 @@ export default function AssignmentEditor() {
                     type="text"
                     id="wd-available-until"
                     className="form-control"
-                    value="May 20, 2024 11:59 PM"
+                    defaultValue={assignment ? fmt(assignment.dueDate) + " 11:59 PM" : ""}
                   />
                   <span className="input-group-text">
                     <BiCalendar />
@@ -233,8 +228,8 @@ export default function AssignmentEditor() {
       <hr />
 
       <div className="d-flex justify-content-end gap-2">
-        <button className="btn btn-lg btn-secondary">Cancel</button>
-        <button className="btn btn-lg btn-danger">Save</button>
+        <Link href={`/courses/${cid}/assignments`} className="btn btn-lg btn-secondary">Cancel</Link>
+        <Link href={`/courses/${cid}/assignments`} className="btn btn-lg btn-danger">Save</Link>
       </div>
     </div>
   );

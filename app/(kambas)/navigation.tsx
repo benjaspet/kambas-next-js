@@ -10,6 +10,13 @@ import { ListGroup, ListGroupItem } from "react-bootstrap";
 
 export default function KambazNavigation() {
   const pathname = usePathname();
+  const links = [
+    { label: "Dashboard", path: "/dashboard", icon: AiOutlineDashboard },
+    { label: "Courses",   path: "/dashboard", icon: LiaBookSolid },
+    { label: "Calendar",  path: "/Calendar",  icon: IoCalendarOutline },
+    { label: "Inbox",     path: "/Inbox",     icon: FaInbox },
+    { label: "Labs",      path: "/labs",             icon: LiaCogSolid },
+  ];
 
   return (
     <ListGroup
@@ -26,66 +33,23 @@ export default function KambazNavigation() {
       >
         <img src="/images/NEU.png" width="75px" alt="Northeastern University" />
       </ListGroupItem>
-      <ListGroupItem className={`border-0 text-center ${pathname.includes('/account') ? 'bg-white' : 'bg-black'}`}>
-        <Link
-          href="/account"
-          className={`text-decoration-none ${pathname.includes('/account') ? 'text-danger' : 'text-white'}`}
-        >
-          <FaRegCircleUser className="fs-1 text-danger" />
-          <br />
-          Account
-        </Link>
+      <ListGroupItem as={Link} href="/account"
+        className={`text-center border-0 bg-black
+            ${pathname.includes("Account") ? "bg-white text-danger" : "bg-black text-white"}`}>
+        <FaRegCircleUser
+          className={`fs-1 ${pathname.includes("Account") ? "text-danger" : "text-white"}`} />
+        <br />
+        Account
       </ListGroupItem>
-      <ListGroupItem className={`border-0 text-center ${pathname.includes('/dashboard') ? 'bg-white' : 'bg-black'}`}>
-        <Link
-          href="/dashboard"
-          className={`text-decoration-none ${pathname.includes('/dashboard') ? 'text-danger' : 'text-white'}`}
-        >
-          <AiOutlineDashboard className="fs-1 text-danger" />
+      {links.map((link) => (
+        <ListGroupItem key={link.path} as={Link} href={link.path}
+          className={`bg-black text-center border-0
+            ${pathname.includes(link.label) ? "text-danger bg-white":"text-white bg-black"}`}>
+          {link.icon({ className: "fs-1 text-danger"})}
           <br />
-          Dashboard
-        </Link>
-      </ListGroupItem>
-      <ListGroupItem className={`border-0 text-center ${pathname.includes('/courses') ? 'bg-white' : 'bg-black'}`}>
-        <Link
-          href="/courses"
-          className={`text-decoration-none ${pathname.includes('/courses') ? 'text-danger' : 'text-white'}`}
-        >
-          <LiaBookSolid className="fs-1 text-danger" />
-          <br />
-          Courses
-        </Link>
-      </ListGroupItem>
-      <ListGroupItem className={`border-0 text-center ${pathname.includes('/calendar') ? 'bg-white' : 'bg-black'}`}>
-        <Link
-          href="/calendar"
-          className={`text-decoration-none ${pathname.includes('/calendar') ? 'text-danger' : 'text-white'}`}
-        >
-          <IoCalendarOutline className="fs-1 text-danger" />
-          <br />
-          Calendar
-        </Link>
-      </ListGroupItem>
-      <ListGroupItem className={`border-0 text-center ${pathname.includes('/inbox') ? 'bg-white' : 'bg-black'}`}>
-        <Link
-          href="/inbox"
-          className={`text-decoration-none ${pathname.includes('/inbox') ? 'text-danger' : 'text-white'}`}
-        >
-          <FaInbox className="fs-1 text-danger" />
-          <br />
-          Inbox
-        </Link>
-      </ListGroupItem>
-      <ListGroupItem className={`border-0 text-center ${pathname.includes('/labs') ? 'bg-white' : 'bg-black'}`}>
-        <Link
-          href="/labs"
-          className={`text-decoration-none ${pathname.includes('/labs') ? 'text-danger' : 'text-white'}`}
-        >
-          <LiaCogSolid className="fs-1 text-danger" />
-          <br />
-          Labs
-        </Link>
-      </ListGroupItem>
+          {link.label}
+        </ListGroupItem>
+      ))}
     </ListGroup>
   );
 }
