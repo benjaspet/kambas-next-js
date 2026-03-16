@@ -1,60 +1,92 @@
-import Link from "next/link";
-
+"use client";
+import { redirect } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { setCurrentUser } from "../reducer";
+import { RootState } from "../../store";
+import { Button, FormControl } from "react-bootstrap";
 export default function Profile() {
+  const [profile, setProfile] = useState<any>({});
+  const dispatch = useDispatch();
+  const { currentUser } = useSelector(
+    (state: RootState) => state.accountReducer,
+  );
+  const fetchProfile = () => {
+    if (!currentUser) return redirect("/account/signin");
+    setProfile(currentUser);
+  };
+  const signout = () => {
+    dispatch(setCurrentUser(null));
+    redirect("/account/signin");
+  };
+  useEffect(() => {
+    fetchProfile();
+  }, []);
   return (
-    <div id="wd-profile-screen" className="container-fluid" style={{ maxWidth: "600px" }}>
-      <h3 className="mb-4">Profile</h3>
-      <input
-        defaultValue="alice"
-        placeholder="username"
-        className="form-control form-control-lg mb-3 wd-username"
-        type="text"
-      />
-      <input
-        defaultValue="123"
-        placeholder="password"
-        type="password"
-        className="form-control form-control-lg mb-3 wd-password"
-      />
-      <input 
-        defaultValue="Alice" 
-        placeholder="First Name" 
-        type="text" 
-        id="wd-firstname" 
-        className="form-control form-control-lg mb-3"
-      />
-      <input
-        defaultValue="Wonderland"
-        placeholder="Last Name"
-        id="wd-lastname"
-        type="text"
-        className="form-control form-control-lg mb-3"
-      />
-      <input 
-        defaultValue="2000-01-01" 
-        type="date" 
-        id="wd-dob" 
-        className="form-control form-control-lg mb-3"
-      />
-      <input 
-        defaultValue="alice@wonderland.com" 
-        type="email" 
-        id="wd-email" 
-        className="form-control form-control-lg mb-3"
-      />
-      <select 
-        defaultValue="FACULTY" 
-        id="wd-role" 
-        className="form-select form-select-lg mb-3"
-      >
-        <option value="USER">User</option>
-        <option value="ADMIN">Admin</option>
-        <option value="FACULTY">Faculty</option>
-        <option value="STUDENT">Student</option>
-      </select>
-      <Link href="/account/signin" className="btn btn-danger w-100">
-        Signout
-      </Link>
+    <div className="wd-profile-screen">
+      <h3>Profile</h3>
+      {profile && (
+        <div>
+          <FormControl
+            id="wd-username"
+            className="mb-2"
+            defaultValue={profile.username}
+            onChange={(e) =>
+              setProfile({ ...profile, username: e.target.value })
+            }
+          />
+          <FormControl
+            id="wd-password"
+            className="mb-2"
+            defaultValue={profile.password}
+            onChange={(e) =>
+              setProfile({ ...profile, password: e.target.value })
+            }
+          />
+          <FormControl
+            id="wd-firstname"
+            className="mb-2"
+            defaultValue={profile.firstName}
+            onChange={(e) =>
+              setProfile({ ...profile, firstName: e.target.value })
+            }
+          />
+          <FormControl
+            id="wd-lastname"
+            className="mb-2"
+            defaultValue={profile.lastName}
+            onChange={(e) =>
+              setProfile({ ...profile, lastName: e.target.value })
+            }
+          />
+          <FormControl
+            id="wd-dob"
+            className="mb-2"
+            type="date"
+            defaultValue={profile.dob}
+            onChange={(e) => setProfile({ ...profile, dob: e.target.value })}
+          />
+          <FormControl
+            id="wd-email"
+            className="mb-2"
+            defaultValue={profile.email}
+            onChange={(e) => setProfile({ ...profile, email: e.target.value })}
+          />
+          <select
+            className="form-control mb-2"
+            id="wd-role"
+            onChange={(e) => setProfile({ ...profile, role: e.target.value })}
+          >
+            <option value="USER">User</option>
+            <option value="ADMIN">Admin</option>
+            <option value="FACULTY">Faculty</option>{" "}
+            <option value="STUDENT">Student</option>
+          </select>
+          <Button onClick={signout} className="w-100 mb-2" id="wd-signout-btn">
+            Sign out
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,12 +1,9 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useParams } from "next/navigation";
 
-interface CourseNavigationProps {
-  cid: string;
-}
-
-export default function CourseNavigation({ cid }: CourseNavigationProps) {
+export default function CourseNavigation() {
+  const { cid } = useParams();
   const pathname = usePathname();
   const links = ["Home", "Modules", "Piazza", "Zoom", "Assignments", "Quizzes", "Grades", "People"];
 

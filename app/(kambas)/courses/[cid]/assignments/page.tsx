@@ -3,20 +3,54 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import AssignmentControls from "./AssignmentControls";
 import { BsGripVertical } from "react-icons/bs";
-import ModuleControlButtons from "../modules/ModuleControlButtons";
 import LessonControlButtons from "../modules/LessonControlButtons";
 import { IoNewspaperOutline } from "react-icons/io5";
+import { FaTrash } from "react-icons/fa";
 import { ListGroup, ListGroupItem } from "react-bootstrap";
-import * as db from "../../../database";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../../../store";
+import { deleteAssignment } from "./reducer";
 import "./styles.css";
+
+type Assignment = {
+  _id: string;
+  title: string;
+  course: string;
+  availableDate: string;
+  dueDate: string;
+  points: number;
+  description: string;
+};
+
+const formatAssignmentDate = (dateString: string) => {
+  const [year, month, day] = dateString.split("-").map(Number);
+  const localDate = new Date(year, month - 1, day);
+  return localDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+};
 
 export default function Assignments() {
   const { cid } = useParams();
-  const assignments = db.assignments.filter((a) => a.course === cid);
+  const dispatch = useDispatch();
+  const { assignments } = useSelector(
+    (state: RootState) => state.assignmentsReducer,
+  );
+  const { currentUser } = useSelector(
+    (state: RootState) => state.accountReducer,
+  );
+  const currentUserRole = (currentUser as { role?: string } | null)?.role;
+
+  const courseId = cid as string;
+  const isFaculty = currentUserRole === "FACULTY";
+  const courseAssignments = assignments.filter(
+    (a: Assignment) => a.course === courseId,
+  );
 
   return (
     <div id="wd-assignments">
-      <AssignmentControls />
+      <AssignmentControls cid={courseId} isFaculty={isFaculty} />
       <br />
       <ListGroup id="wd-assignments-list" className="list-group rounded-0">
         <ListGroupItem className="wd-module list-group-item p-0 mb-5 fs-5 border-gray">
@@ -25,34 +59,56 @@ export default function Assignments() {
               <BsGripVertical className="me-2 fs-3" />
               ASSIGNMENTS 40% of Total
             </div>
-            <ModuleControlButtons />
+            <LessonControlButtons />
           </div>
           <ListGroup className="wd-assignments list-group rounded-0">
-            {assignments.map((assignment) => (
-              <ListGroupItem key={assignment._id} className="wd-lesson list-group-item p-3 ps-1">
+            {courseAssignments.map((assignment: Assignment) => (
+              <ListGroupItem
+                key={assignment._id}
+                className="wd-lesson list-group-item p-3 ps-1"
+              >
                 <div className="d-flex align-items-start">
                   <div className="me-3">
                     <BsGripVertical className="fs-3" />
                     <IoNewspaperOutline className="fs-3 text-success" />
                   </div>
                   <div className="flex-grow-1">
-                    <Link
-                      className="wd-assignment-link text-dark text-decoration-none fw-bold"
-                      href={`/courses/${cid}/assignments/${assignment._id}`}
-                    >
-                      {assignment.title}
-                    </Link>
+                    {isFaculty ? (
+                      <Link
+                        className="wd-assignment-link text-dark text-decoration-none fw-bold"
+                        href={`/courses/${courseId}/assignments/${assignment._id}`}
+                      >
+                        {assignment.title}
+                      </Link>
+                    ) : (
+                      <span className="fw-bold">{assignment.title}</span>
+                    )}
                     <div className="text-muted small">
                       <span className="text-danger">Multiple Modules</span> |{" "}
                       <strong>Not available until</strong>{" "}
-                      {new Date(assignment.availableDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })} at 12:00am
+                      {formatAssignmentDate(assignment.availableDate)}{" "}
+                      at 12:00am
                       <br />
                       <strong>Due</strong>{" "}
-                      {new Date(assignment.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })} at 11:59pm |{" "}
-                      {assignment.points} pts
+                      {formatAssignmentDate(assignment.dueDate)}{" "}
+                      at 11:59pm | {assignment.points} pts
                     </div>
                   </div>
-                  <LessonControlButtons />
+                  {isFaculty ? (
+                    <div className="float-end">
+                      <FaTrash
+                        className="text-danger me-2 mt-1"
+                        onClick={() => {
+                          if (window.confirm("Remove this assignment?")) {
+                            dispatch(deleteAssignment(assignment._id));
+                          }
+                        }}
+                      />
+                      <LessonControlButtons />
+                    </div>
+                  ) : (
+                    <LessonControlButtons />
+                  )}
                 </div>
               </ListGroupItem>
             ))}
