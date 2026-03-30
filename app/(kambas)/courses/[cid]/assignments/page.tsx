@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import AssignmentControls from "./AssignmentControls";
@@ -9,7 +10,8 @@ import { FaTrash } from "react-icons/fa";
 import { ListGroup, ListGroupItem } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../store";
-import { deleteAssignment } from "./reducer";
+import { deleteAssignment, setAssignments } from "./reducer";
+import * as client from "./client";
 import "./styles.css";
 
 type Assignment = {
@@ -44,6 +46,17 @@ export default function Assignments() {
 
   const courseId = cid as string;
   const isFaculty = currentUserRole === "FACULTY";
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      (async () => {
+        const assignments = await client.findAssignmentsForCourse(courseId);
+        dispatch(setAssignments(assignments));
+      })().catch(console.error);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [courseId, dispatch]);
+
   const courseAssignments = assignments.filter(
     (a: Assignment) => a.course === courseId,
   );
@@ -98,8 +111,9 @@ export default function Assignments() {
                     <div className="float-end">
                       <FaTrash
                         className="text-danger me-2 mt-1"
-                        onClick={() => {
+                        onClick={async () => {
                           if (window.confirm("Remove this assignment?")) {
+                            await client.deleteAssignment(assignment._id);
                             dispatch(deleteAssignment(assignment._id));
                           }
                         }}

@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../../../store";
 import { addAssignment, updateAssignment } from "../reducer";
+import * as client from "../client";
 import { Button, FormControl } from "react-bootstrap";
 
 type Assignment = {
@@ -47,7 +48,7 @@ export default function AssignmentEditor() {
   const isFaculty = currentUserRole === "FACULTY";
   const courseId = cid as string;
   const assignmentId = aid as string;
-  const editingAssignment = assignments.find(
+  const reduxAssignment = assignments.find(
     (a: Assignment) => a._id === assignmentId,
   );
   const isNew = assignmentId === "new";
@@ -59,43 +60,55 @@ export default function AssignmentEditor() {
   }, [isFaculty, courseId, router]);
 
   const [draft, setDraft] = useState<AssignmentDraft>({
-    title: editingAssignment?.title || "",
-    description: editingAssignment?.description || "",
-    points: editingAssignment?.points || 100,
-    dueDate: toDateInputValue(editingAssignment?.dueDate),
-    availableDate: toDateInputValue(editingAssignment?.availableDate),
-    availableUntil:
-      toDateInputValue(editingAssignment?.availableUntil) ||
-      toDateInputValue(editingAssignment?.dueDate),
+    title: "",
+    description: "",
+    points: 100,
+    dueDate: "",
+    availableDate: "",
+    availableUntil: "",
   });
 
-  const saveAssignment = () => {
+  useEffect(() => {
+    if (isNew) return;
+    const timer = window.setTimeout(() => {
+      (async () => {
+        const assignment =
+          reduxAssignment || (await client.findAssignmentById(assignmentId));
+        if (!assignment) return;
+        setDraft({
+          title: assignment.title || "",
+          description: assignment.description || "",
+          points: assignment.points || 100,
+          dueDate: toDateInputValue(assignment.dueDate),
+          availableDate: toDateInputValue(assignment.availableDate),
+          availableUntil:
+            toDateInputValue(assignment.availableUntil) ||
+            toDateInputValue(assignment.dueDate),
+        });
+      })().catch(console.error);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [assignmentId, isNew, reduxAssignment]);
+
+  const saveAssignment = async () => {
     if (!draft.title.trim()) return;
 
+    const payload = {
+      title: draft.title,
+      description: draft.description,
+      points: Number(draft.points),
+      dueDate: draft.dueDate,
+      availableDate: draft.availableDate,
+      availableUntil: draft.availableUntil,
+      course: courseId,
+    };
+
     if (isNew) {
-      dispatch(
-        addAssignment({
-          title: draft.title,
-          description: draft.description,
-          points: Number(draft.points),
-          dueDate: draft.dueDate,
-          availableDate: draft.availableDate,
-          availableUntil: draft.availableUntil,
-          course: courseId,
-        }),
-      );
-    } else if (editingAssignment) {
-      dispatch(
-        updateAssignment({
-          ...editingAssignment,
-          title: draft.title,
-          description: draft.description,
-          points: Number(draft.points),
-          dueDate: draft.dueDate,
-          availableDate: draft.availableDate,
-          availableUntil: draft.availableUntil,
-        }),
-      );
+      const created = await client.createAssignmentForCourse(courseId, payload);
+      dispatch(addAssignment(created));
+    } else {
+      const updated = await client.updateAssignment(assignmentId, payload);
+      dispatch(updateAssignment(updated));
     }
 
     router.push(`/courses/${courseId}/assignments`);
@@ -202,7 +215,7 @@ export default function AssignmentEditor() {
         <Button variant="secondary" onClick={cancel}>
           Cancel
         </Button>
-        <Button variant="danger" onClick={saveAssignment}>
+        <Button variant="danger" onClick={() => saveAssignment()}>
           Save
         </Button>
       </div>

@@ -23,11 +23,17 @@ export default function CoursesLayout({
     (state: RootState) => state.accountReducer,
   );
   const currentUserId = (currentUser as { _id?: string } | null)?._id;
+  const currentUserRole = (currentUser as { role?: string } | null)?.role;
   const course = courses.find((course: { _id: string }) => course._id === cid);
-  const enrolled = !currentUserId || enrollments.some(
+  const enrolledByRecord = !currentUserId || enrollments.some(
     (enrollment) =>
       enrollment.user === currentUserId && enrollment.course === (cid as string),
   );
+  const authoredByCurrentUser =
+    !!currentUserId &&
+    !!course &&
+    (course as { author?: string }).author === currentUserId;
+  const enrolled = enrolledByRecord || authoredByCurrentUser || currentUserRole === "FACULTY";
   const [navVisible, setNavVisible] = useState(true);
 
   useEffect(() => {
@@ -45,7 +51,7 @@ export default function CoursesLayout({
           style={{ cursor: "pointer" }}
           onClick={() => setNavVisible((v) => !v)}
         />
-        <span className="text-danger">{course?.name}</span>
+        <span className="text-danger">{course?.name || cid}</span>
         <span className="ms-2 text-secondary fs-5">
           <Breadcrumb />
         </span>

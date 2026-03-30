@@ -1,14 +1,37 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Table } from "react-bootstrap";
 import { FaUserCircle } from "react-icons/fa";
 
-import * as db from "../../../../database";
 import { useParams } from "next/navigation";
+import * as client from "../client";
+
+type CourseUser = {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  loginId: string;
+  section: string;
+  role: string;
+  lastActivity: string;
+  totalActivity: string;
+};
 
 export default function PeopleTable() {
   const { cid } = useParams();
-  const { users, enrollments } = db;
+  const [users, setUsers] = useState<CourseUser[]>([]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      (async () => {
+        const foundUsers = await client.findUsersForCourse(cid as string);
+        setUsers(foundUsers);
+      })().catch(console.error);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [cid]);
+
   return (
     <div id="wd-people-table">
       <Table striped>
@@ -23,14 +46,7 @@ export default function PeopleTable() {
           </tr>
         </thead>
         <tbody>
-          {users
-            .filter((usr) =>
-              enrollments.some(
-                (enrollment) =>
-                  enrollment.user === usr._id && enrollment.course === cid,
-              ),
-            )
-            .map((user: any) => (
+          {users.map((user) => (
               <tr key={user._id}>
                 <td className="wd-full-name text-nowrap">
                   <FaUserCircle className="me-2 fs-1 text-secondary" />

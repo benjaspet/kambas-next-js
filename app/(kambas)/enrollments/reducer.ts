@@ -8,8 +8,29 @@ type Enrollment = {
   course: string;
 };
 
+const ENROLLMENTS_STORAGE_KEY = "kambas.enrollments";
+
+const readStoredEnrollments = (): Enrollment[] | null => {
+  if (typeof window === "undefined") return null;
+  const raw = window.localStorage.getItem(ENROLLMENTS_STORAGE_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as Enrollment[];
+  } catch {
+    return null;
+  }
+};
+
+const persistEnrollments = (allEnrollments: Enrollment[]) => {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(
+    ENROLLMENTS_STORAGE_KEY,
+    JSON.stringify(allEnrollments),
+  );
+};
+
 const initialState = {
-  enrollments: enrollments as Enrollment[],
+  enrollments: readStoredEnrollments() ?? (enrollments as Enrollment[]),
 };
 
 const enrollmentsSlice = createSlice({
@@ -25,11 +46,13 @@ const enrollmentsSlice = createSlice({
         ...state.enrollments,
         { _id: uuidv4(), user: payload.user, course: payload.course },
       ];
+      persistEnrollments(state.enrollments);
     },
     unenroll: (state, { payload }: { payload: { user: string; course: string } }) => {
       state.enrollments = state.enrollments.filter(
         (e) => !(e.user === payload.user && e.course === payload.course),
       );
+      persistEnrollments(state.enrollments);
     },
   },
 });

@@ -32,6 +32,11 @@ export default function TOC() {
         </NavLink>
       </NavItem>
       <NavItem>
+        <NavLink href="/labs/lab5" as={Link} active={pathname === "/labs/lab5"}>
+          Lab 5
+        </NavLink>
+      </NavItem>
+      <NavItem>
         <NavLink href="/" as={Link} active={pathname === "/"}>
           Kambaz
         </NavLink>
