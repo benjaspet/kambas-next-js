@@ -32,8 +32,9 @@ export default function Modules() {
   }, []);
   const onCreateModuleForCourse = async () => {
     if (!cid) return;
-    const newModule = { name: moduleName, course: cid };
-    const mod = await client.createModuleForCourse(cid, newModule);
+    const courseId = Array.isArray(cid) ? cid[0] : cid;
+    const newModule = { name: moduleName, course: courseId };
+    const mod = await client.createModuleForCourse(courseId, newModule);
     dispatch(setModules([...modules, mod]));
   };
   const onRemoveModule = async (moduleId: string) => {
