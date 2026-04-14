@@ -10,8 +10,10 @@ export default function AccountNavigation() {
   const { currentUser } = useSelector(
     (state: RootState) => state.accountReducer,
   );
+  const currentUserRole = (currentUser as { role?: string } | null)?.role;
   const links = currentUser ? ["profile"] : ["signin", "signup"];
   const pathname = usePathname();
+  const isAdmin = currentUserRole === "ADMIN";
 
   return (
     <Nav variant="pills">
@@ -22,6 +24,13 @@ export default function AccountNavigation() {
           </NavLink>{" "}
         </NavItem>
       ))}
+        {isAdmin && (
+          <NavItem>
+            <NavLink as={Link} href="/account/users" active={pathname.endsWith("/account/users")}>
+              Users
+            </NavLink>
+          </NavItem>
+        )}
     </Nav>
   );
 }

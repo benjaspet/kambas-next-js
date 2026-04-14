@@ -18,7 +18,6 @@ import * as client from "../courses/client";
 import { setCourses } from "../courses/reducer";
 import { RootState } from "../store";
 import { enroll, unenroll } from "../enrollments/reducer";
-import * as enrollmentsClient from "../enrollments/client";
 
 export default function Dashboard() {
   const dispatch = useDispatch();
@@ -72,15 +71,17 @@ export default function Dashboard() {
   };
 
   const onEnroll = async (courseId: string) => {
-    await enrollmentsClient.enrollCurrentUserInCourse(courseId);
+    if (!currentUserId) return;
+    await client.enrollIntoCourse(currentUserId, courseId);
     setMyCourseIds((ids) => (ids.includes(courseId) ? ids : [...ids, courseId]));
-    if (currentUserId) dispatch(enroll({ user: currentUserId, course: courseId }));
+    dispatch(enroll({ user: currentUserId, course: courseId }));
   };
 
   const onUnenroll = async (courseId: string) => {
-    await enrollmentsClient.unenrollCurrentUserFromCourse(courseId);
+    if (!currentUserId) return;
+    await client.unenrollFromCourse(currentUserId, courseId);
     setMyCourseIds((ids) => ids.filter((id) => id !== courseId));
-    if (currentUserId) dispatch(unenroll({ user: currentUserId, course: courseId }));
+    dispatch(unenroll({ user: currentUserId, course: courseId }));
   };
 
   return (

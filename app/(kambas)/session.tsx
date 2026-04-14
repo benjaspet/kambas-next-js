@@ -10,9 +10,9 @@ export default function Session({ children }: { children: any }) {
   const fetchProfile = async () => {
     try {
       const currentUser = await client.profile();
-      dispatch(setCurrentUser(currentUser));
+      dispatch(setCurrentUser(currentUser ?? null));
     } catch (err: any) {
-      console.error(err);
+      console.error("Failed to fetch profile", err);
     }
     setPending(false);
   };
@@ -22,4 +22,5 @@ export default function Session({ children }: { children: any }) {
   if (!pending) {
     return children;
   }
+  return null;
 }

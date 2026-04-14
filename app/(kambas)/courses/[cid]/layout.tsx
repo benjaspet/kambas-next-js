@@ -7,6 +7,7 @@ import { FaAlignJustify } from "react-icons/fa";
 import { useSelector } from "react-redux";
 import { useParams, useRouter } from "next/navigation";
 import { RootState } from "../../store";
+import * as client from "../client";
 
 export default function CoursesLayout({
   children,
@@ -25,6 +26,7 @@ export default function CoursesLayout({
   const currentUserId = (currentUser as { _id?: string } | null)?._id;
   const currentUserRole = (currentUser as { role?: string } | null)?.role;
   const course = courses.find((course: { _id: string }) => course._id === cid);
+  const [courseName, setCourseName] = useState<string>("");
   const enrolledByRecord = !currentUserId || enrollments.some(
     (enrollment) =>
       enrollment.user === currentUserId && enrollment.course === (cid as string),
@@ -33,16 +35,42 @@ export default function CoursesLayout({
     !!currentUserId &&
     !!course &&
     (course as { author?: string }).author === currentUserId;
-  const enrolled = enrolledByRecord || authoredByCurrentUser || currentUserRole === "FACULTY";
+  const hasManagementAccess =
+    currentUserRole === "FACULTY" || currentUserRole === "ADMIN";
+  const hasEnrollmentData = enrollments.length > 0;
+  const shouldRedirect =
+    !!currentUserId &&
+    hasEnrollmentData &&
+    !enrolledByRecord &&
+    !authoredByCurrentUser &&
+    !hasManagementAccess;
   const [navVisible, setNavVisible] = useState(true);
 
   useEffect(() => {
-    if (!enrolled) {
+    if (shouldRedirect) {
       router.replace("/dashboard");
     }
-  }, [enrolled, router]);
+  }, [shouldRedirect, router]);
 
-  if (!enrolled) return null;
+  useEffect(() => {
+    const loadCourseName = async () => {
+      try {
+        const fetchedCourses = await client.fetchAllCourses();
+        const matchedCourse = fetchedCourses.find(
+          (fetchedCourse: { _id: string; name?: string }) => fetchedCourse._id === cid,
+        );
+        setCourseName(matchedCourse?.name ?? "");
+      } catch {
+        setCourseName("");
+      }
+    };
+
+    if (cid) {
+      void loadCourseName();
+    }
+  }, [cid]);
+
+  if (shouldRedirect) return null;
   return (
     <div id="wd-courses">
       <h2 className="d-flex align-items-center">
@@ -51,7 +79,7 @@ export default function CoursesLayout({
           style={{ cursor: "pointer" }}
           onClick={() => setNavVisible((v) => !v)}
         />
-        <span className="text-danger">{course?.name || cid}</span>
+        <span className="text-danger">{courseName || course?.name || cid}</span>
         <span className="ms-2 text-secondary fs-5">
           <Breadcrumb />
         </span>

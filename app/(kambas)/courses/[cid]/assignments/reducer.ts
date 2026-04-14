@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { assignments } from "../../../database";
-import { v4 as uuidv4 } from "uuid";
 
 type Assignment = {
   _id: string;
@@ -25,17 +24,7 @@ const assignmentsSlice = createSlice({
       state.assignments = assignments;
     },
     addAssignment: (state, { payload: assignment }) => {
-      const newAssignment: Assignment = {
-        _id: uuidv4(),
-        title: assignment.title,
-        course: assignment.course,
-        availableDate: assignment.availableDate,
-        availableUntil: assignment.availableUntil,
-        dueDate: assignment.dueDate,
-        points: assignment.points,
-        description: assignment.description,
-      };
-      state.assignments = [...state.assignments, newAssignment] as Assignment[];
+      state.assignments = [...state.assignments, assignment] as Assignment[];
     },
     deleteAssignment: (state, { payload: assignmentId }) => {
       state.assignments = state.assignments.filter(
